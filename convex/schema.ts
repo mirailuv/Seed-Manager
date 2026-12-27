@@ -42,6 +42,7 @@ export default defineSchema({
     seedCount: v.number(),
     usedSeedCount: v.number(),
     presetTimeLimit: v.optional(v.number()), // seconds
+    presetTimeAttack: v.optional(v.number()), // seconds
   }).index("by_leagueNumber", ["leagueNumber"]),
   settings: defineTable({
     key: v.literal("global"),

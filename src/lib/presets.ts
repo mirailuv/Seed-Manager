@@ -69,13 +69,24 @@ const DEFAULT_FLAGS: PresetFlag[] = [
 
 // MCRL defaults; each league can save its own.
 const LEAGUE_TIME_LIMIT_SECONDS: Partial<Record<number, number>> = {
-  1: 780,
-  2: 900,
-  3: 1020,
+  1: 1200,
+  2: 1200,
+  3: 1200,
   4: 1200,
   5: 1500,
   6: 1800,
   7: 3600,
+};
+
+// time attack (limit after first completion) defaults, 0 means it's not used
+const LEAGUE_TIME_ATTACK_SECONDS: Partial<Record<number, number>> = {
+  1: 240,
+  2: 300,
+  3: 330,
+  4: 0,
+  5: 0,
+  6: 0,
+  7: 0,
 };
 
 // Bits of the room's "Display Seed Type" buttons. Ranked has no jungle
@@ -143,6 +154,14 @@ export function getLeagueTimeLimit(league: Doc<"leagues">) {
   );
 }
 
+export function getLeagueTimeAttack(league: Doc<"leagues">) {
+  return (
+    league.presetTimeAttack ??
+    LEAGUE_TIME_ATTACK_SECONDS[league.leagueNumber] ??
+    0
+  );
+}
+
 export function getLeaguePreset(
   settings: Doc<"settings"> | null,
   league: Doc<"leagues">
@@ -151,7 +170,7 @@ export function getLeaguePreset(
   return {
     preset: {
       ...preset,
-      option: { ...preset.option, timeLimit: getLeagueTimeLimit(league) },
+      option: { ...preset.option, timeLimit: getLeagueTimeLimit(league), timeAttack: getLeagueTimeAttack(league) },
     },
     nameFormat,
   };
